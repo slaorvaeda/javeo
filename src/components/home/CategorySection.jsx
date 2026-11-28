@@ -7,24 +7,28 @@ import Link from "next/link";
 const CATEGORIES = [
   {
     label: "Body care",
+    key: "body-care",
     imageUrl: "/category-body.webp",
     link: "#body-care",
     objectFit: "object-contain p-2 sm:p-4",
   },
   {
     label: "Face care",
+    key: "face-care",
     imageUrl: "/category-face.webp",
     link: "#face-care",
     objectFit: "object-contain p-2 sm:p-4",
   },
   {
     label: "Hair care",
+    key: "hair-care",
     imageUrl: "/category-hair.webp",
     link: "#hair-care",
     objectFit: "object-contain p-2 sm:p-4",
   },
   {
     label: "Essentials",
+    key: "essentials",
     imageUrl: "/category-essentials.webp",
     link: "#essentials",
     objectFit: "object-contain p-2 sm:p-4",
@@ -33,6 +37,20 @@ const CATEGORIES = [
 
 export default function CategorySection() {
   const [loadedImages, setLoadedImages] = React.useState({});
+
+  const handleCategoryClick = (e, cat) => {
+    if (typeof window !== "undefined") {
+      const targetId = cat.key;
+      window.history.pushState(null, "", `#${targetId}`);
+      window.dispatchEvent(new CustomEvent("select-category", { detail: targetId }));
+
+      const el = document.getElementById(targetId) || document.getElementById("category-showcase");
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
 
   return (
     <section className="bg-white py-10 sm:py-16 border-t border-border-brand/40">
@@ -47,8 +65,9 @@ export default function CategorySection() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {CATEGORIES.map((cat, idx) => (
             <Link
-              key={idx}
+              key={cat.key}
               href={cat.link}
+              onClick={(e) => handleCategoryClick(e, cat)}
               className="relative group overflow-hidden bg-[#f5f5f3] rounded-2xl sm:rounded-[2.25rem] p-1.5 sm:p-2 flex flex-col justify-between aspect-[1/1.1] transition-all duration-500 hover:shadow-md border border-transparent hover:border-border-brand/20 cursor-pointer"
               data-aos="fade-up"
               data-aos-delay={idx * 100}

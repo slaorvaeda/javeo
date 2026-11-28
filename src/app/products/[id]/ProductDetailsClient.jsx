@@ -238,7 +238,7 @@ export default function ProductDetailsClient({ id }) {
 
           {/* Left Column (Product Image Frame + Thumbnails Grid) */}
           <div className="lg:col-span-6 w-full flex flex-col" data-aos="fade-right">
-            <div className="relative aspect-[4/3.8] w-full overflow-hidden shadow-sm flex items-center justify-center">
+            <div className="relative aspect-[4/3.8] w-full overflow-hidden bg-white shadow-sm flex items-center justify-center">
               <Image
                 src={selectedImage || "/serum.webp"}
                 alt={product.name}
@@ -284,7 +284,7 @@ export default function ProductDetailsClient({ id }) {
                     key={i}
                     type="button"
                     onClick={() => setSelectedImage(img)}
-                    className={`relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden border-2 bg-gradient-to-b from-[#F3ECE0]/30 to-[#FAF8F5] transition-all flex-shrink-0 cursor-pointer ${selectedImage === img ? 'border-[#1a1a1a] scale-102 shadow-sm' : 'border-zinc-200 hover:border-zinc-400'
+                    className={`relative h-16 w-16 sm:h-20 sm:w-20 rounded-2xl overflow-hidden border-2 bg-white transition-all flex-shrink-0 cursor-pointer ${selectedImage === img ? 'border-[#1a1a1a] scale-102 shadow-sm' : 'border-zinc-200 hover:border-zinc-400'
                       }`}
                   >
                     <Image src={img} alt={`Thumbnail ${i + 1}`} fill className="object-contain p-1.5" />

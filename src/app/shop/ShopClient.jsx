@@ -6,14 +6,13 @@ import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ui/ProductCard";
 import api from "@/utils/api";
 import { ProductCardSkeleton } from "@/components/ui/Skeleton";
-import { useCart } from "@/context/CartContext";
+import { getProductCollection } from "@/utils/collections";
 
-const CATEGORIES = ["All Products", "Cleansers", "Serums & Oils", "Moisturizers", "Treatments"];
+const CORE_COLLECTIONS = ["All Products", "Body care", "Face care", "Hair care", "Essentials"];
 
 function ShopContent() {
-  const { addToCart } = useCart();
   const [productsList, setProductsList] = useState([]);
-  const [categoriesList, setCategoriesList] = useState(CATEGORIES);
+  const [categoriesList, setCategoriesList] = useState(CORE_COLLECTIONS);
   const [selectedCategory, setSelectedCategory] = useState("All Products");
   const [selectedConcern, setSelectedConcern] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -43,7 +42,8 @@ function ShopContent() {
         const catBody = await api.get("/categories?storeId=javeo-store-uuid-3333-4444");
         if (catBody.success && Array.isArray(catBody.data) && catBody.data.length > 0) {
           const names = catBody.data.map((c) => c.name);
-          setCategoriesList(["All Products", ...names]);
+          const combined = Array.from(new Set([...CORE_COLLECTIONS, ...names]));
+          setCategoriesList(combined);
         }
       } catch (err) {
         console.error("Failed to load categories from API:", err);
@@ -58,8 +58,20 @@ function ShopContent() {
   // Sync state with URL parameters
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (categoryParam && categoriesList.includes(categoryParam)) {
-        setSelectedCategory(categoryParam);
+      if (categoryParam) {
+        const norm = categoryParam.toLowerCase().replace(/[-_]/g, " ").trim();
+        if (norm.includes("hair")) {
+          setSelectedCategory("Hair care");
+        } else if (norm.includes("body")) {
+          setSelectedCategory("Body care");
+        } else if (norm.includes("face") && !norm.includes("pack") && !norm.includes("gel") && !norm.includes("wash")) {
+          setSelectedCategory("Face care");
+        } else if (norm.includes("essential")) {
+          setSelectedCategory("Essentials");
+        } else {
+          const match = categoriesList.find((c) => c.toLowerCase() === categoryParam.toLowerCase());
+          if (match) setSelectedCategory(match);
+        }
         setSelectedConcern("");
         setSearchQuery("");
       } else if (concernParam) {
@@ -79,18 +91,24 @@ function ShopContent() {
     return () => clearTimeout(timer);
   }, [categoryParam, concernParam, searchParam, categoriesList]);
 
-  // Handle Add to Cart action
-  const handleAddToCart = (id) => {
-    addToCart(id, 1);
-  };
-
   // Filter and sort products dynamically
   const filteredAndSortedProducts = useMemo(() => {
     let result = [...productsList];
 
     // 1. Filter by category
     if (selectedCategory !== "All Products") {
-      result = result.filter((p) => p.category === selectedCategory);
+      const lower = selectedCategory.toLowerCase();
+      if (lower === "hair care" || lower === "haircare" || lower === "hair-care") {
+        result = result.filter((p) => getProductCollection(p) === "hair-care");
+      } else if (lower === "body care" || lower === "bodycare" || lower === "body-care") {
+        result = result.filter((p) => getProductCollection(p) === "body-care");
+      } else if (lower === "face care" || lower === "facecare" || lower === "face-care") {
+        result = result.filter((p) => getProductCollection(p) === "face-care");
+      } else if (lower === "essentials") {
+        result = result.filter((p) => getProductCollection(p) === "essentials");
+      } else {
+        result = result.filter((p) => (p.category || "").toLowerCase() === lower);
+      }
     }
 
     // 1b. Filter by concern
@@ -222,7 +240,6 @@ function ShopContent() {
                   marks={product.marks || []}
                   badge={product.badge || product.metadata?.badge || ""}
                   description={product.description}
-                  onAddToCart={handleAddToCart}
                   quantity={product.quantity || product.metadata?.quantity}
                   unit={product.unit || product.metadata?.unit}
                   variants={product.variants}
