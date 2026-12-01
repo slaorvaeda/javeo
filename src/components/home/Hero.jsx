@@ -34,7 +34,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full aspect-[16/9] lg:aspect-[16/8.2] max-h-[760px] overflow-hidden bg-accent-brand-light">
+    <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[420px] lg:h-[520px] overflow-hidden bg-accent-brand-light">
       {/* Images container with fade transition */}
       {IMAGES.map((item, idx) => (
         <div
@@ -55,7 +55,7 @@ export default function Hero() {
       ))}
 
       {/* Slide Indicators / Dots */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-3">
+      <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2.5 sm:gap-3">
         {IMAGES.map((_, idx) => (
           <button
             key={idx}
