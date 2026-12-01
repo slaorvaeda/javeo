@@ -19,6 +19,10 @@ const IMAGES = [
   {
     src: "/hero4.png",
     alt: "Javeo Korean Glass Facial Kit - Exfoliate, Rejuvenate & Protect",
+  },
+  {
+    src: "/hero5.png",
+    alt: "Javeo Shaving Gel - Smooth Shave, Cool Feel & Fresh Look",
   }
 ];
 
