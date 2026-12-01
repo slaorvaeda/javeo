@@ -4,9 +4,22 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 
 const IMAGES = [
-  "/hero-banner2.webp",
-  "/hero-banner3.webp",
-  "/hero-banner5.webp",
+  {
+    src: "/hero1.webp",
+    alt: "Javeo Natural Hair Care - Revitalize & Restore Keratin and Botox Hair Mask",
+  },
+  {
+    src: "/hero2.webp",
+    alt: "Javeo Beauty & Spa - Aroma Therapy Manicure Pedicure Regime",
+  },
+  {
+    src: "/hero3.webp",
+    alt: "Javeo Hair Care - Natural Vinegar Gel Hair Color",
+  },
+  {
+    src: "/hero4.webp",
+    alt: "Javeo Skincare Essentials - Pure Natural Fruits Face Wash & Rose Skin Toner",
+  },
 ];
 
 export default function Hero() {
@@ -21,17 +34,18 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full aspect-[21/9] min-h-[300px] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[600px] overflow-hidden bg-accent-brand-light">
+    <section className="relative w-full aspect-[16/9] lg:aspect-[16/8.2] max-h-[760px] overflow-hidden bg-accent-brand-light">
       {/* Images container with fade transition */}
-      {IMAGES.map((src, idx) => (
+      {IMAGES.map((item, idx) => (
         <div
-          key={src}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-            }`}
+          key={item.src}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+            idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+          }`}
         >
           <Image
-            src={src}
-            alt={`Javeo Hero Banner ${idx + 1}`}
+            src={item.src}
+            alt={item.alt}
             fill
             priority={idx === 0}
             sizes="100vw"
