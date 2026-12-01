@@ -30,14 +30,13 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[420px] lg:h-[520px] overflow-hidden bg-accent-brand-light">
+    <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[420px] lg:h-[600px] overflow-hidden bg-accent-brand-light">
       {/* Images container with fade transition */}
       {IMAGES.map((item, idx) => (
         <div
           key={item.src}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
+          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+            }`}
         >
           <Image
             src={item.src}
