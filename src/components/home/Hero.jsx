@@ -9,10 +9,6 @@ const IMAGES = [
     alt: "Javeo Natural Hair Care - Revitalize & Restore Keratin and Botox Hair Mask",
   },
   {
-    src: "/hero2.webp",
-    alt: "Javeo Beauty & Spa - Aroma Therapy Manicure Pedicure Regime",
-  },
-  {
     src: "/hero3.webp",
     alt: "Javeo Hair Care - Natural Vinegar Gel Hair Color",
   },
