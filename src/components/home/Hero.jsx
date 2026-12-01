@@ -5,17 +5,21 @@ import Image from "next/image";
 
 const IMAGES = [
   {
-    src: "/hero1.webp",
+    src: "/hero1.png",
     alt: "Javeo Natural Hair Care - Revitalize & Restore Keratin and Botox Hair Mask",
   },
   {
-    src: "/hero3.webp",
+    src: "/hero2.png",
     alt: "Javeo Hair Care - Natural Vinegar Gel Hair Color",
   },
   {
-    src: "/hero4.webp",
+    src: "/hero3.png",
     alt: "Javeo Skincare Essentials - Pure Natural Fruits Face Wash & Rose Skin Toner",
   },
+  {
+    src: "/hero4.png",
+    alt: "Javeo Korean Glass Facial Kit - Exfoliate, Rejuvenate & Protect",
+  }
 ];
 
 export default function Hero() {
@@ -30,12 +34,12 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[420px] lg:h-[600px] overflow-hidden bg-accent-brand-light">
+    <section className="relative w-full max-w-[1920px] mx-auto aspect-[288/100] min-h-[145px] sm:min-h-0 overflow-hidden bg-accent-brand-light">
       {/* Images container with fade transition */}
       {IMAGES.map((item, idx) => (
         <div
           key={item.src}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
+          className={`absolute inset-0 overflow-hidden transition-opacity duration-1000 ease-in-out ${idx === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
             }`}
         >
           <Image
@@ -50,12 +54,12 @@ export default function Hero() {
       ))}
 
       {/* Slide Indicators / Dots */}
-      <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2.5 sm:gap-3">
+      <div className="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2 sm:gap-2.5">
         {IMAGES.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setCurrentIndex(idx)}
-            className={`h-2.5 w-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentIndex ? "bg-white w-6" : "bg-white/40 hover:bg-white/70"
+            className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentIndex ? "bg-white w-5 sm:w-6" : "w-2 sm:w-2.5 bg-white/40 hover:bg-white/70"
               }`}
             aria-label={`Go to slide ${idx + 1}`}
           />
@@ -64,4 +68,3 @@ export default function Hero() {
     </section>
   );
 }
- 
