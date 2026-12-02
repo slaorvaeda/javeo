@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { FaAmazon } from "react-icons/fa6";
@@ -399,17 +400,17 @@ export default function ProductCard({
         </div>
       </div>
 
-      {/* Product Enquiry Modal */}
-      {isEnquireOpen && (
+      {/* Product Enquiry Modal (Portaled to body so ancestor transforms like AOS never trap fixed positioning inside the card) */}
+      {isEnquireOpen && typeof document !== "undefined" && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
           onClick={(e) => {
             e.stopPropagation();
             setIsEnquireOpen(false);
           }}
         >
           <div
-            className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative font-sans text-left border border-border-brand/20"
+            className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl relative font-sans text-left border border-border-brand/20"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
@@ -539,7 +540,8 @@ export default function ProductCard({
               </Link>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
