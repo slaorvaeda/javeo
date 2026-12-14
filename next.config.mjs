@@ -9,6 +9,16 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'media.clickkarte.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.clickkarte.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
