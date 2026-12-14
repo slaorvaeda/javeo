@@ -5,23 +5,23 @@ import Image from "next/image";
 
 const IMAGES = [
   {
-    src: "/hero1.png",
+    src: "/hero-slide-1.webp",
     alt: "Javeo Natural Hair Care - Revitalize & Restore Keratin and Botox Hair Mask",
   },
   {
-    src: "/hero2.png",
+    src: "/hero-slide-2.webp",
     alt: "Javeo Hair Care - Natural Vinegar Gel Hair Color",
   },
   {
-    src: "/hero3.png",
+    src: "/hero-slide-3.webp",
     alt: "Javeo Skincare Essentials - Pure Natural Fruits Face Wash & Rose Skin Toner",
   },
   {
-    src: "/hero4.png",
+    src: "/hero-slide-4.webp",
     alt: "Javeo Korean Glass Facial Kit - Exfoliate, Rejuvenate & Protect",
   },
   {
-    src: "/hero5.png",
+    src: "/hero-slide-5.webp",
     alt: "Javeo Shaving Gel - Smooth Shave, Cool Feel & Fresh Look",
   }
 ];
@@ -51,6 +51,8 @@ export default function Hero() {
             alt={item.alt}
             fill
             priority={idx === 0}
+            loading={idx === 0 ? undefined : "lazy"}
+            fetchPriority={idx === 0 ? "high" : "low"}
             sizes="100vw"
             className="object-cover object-center"
           />

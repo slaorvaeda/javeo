@@ -73,8 +73,11 @@ export function CartProvider({ children }) {
   }, [sessionToken]);
 
   useEffect(() => {
-    if (sessionToken) {
-      fetchCart(sessionToken);
+    if (sessionToken && typeof window !== "undefined") {
+      const path = window.location.pathname;
+      if (path.startsWith("/cart") || path.startsWith("/checkout")) {
+        fetchCart(sessionToken);
+      }
     }
   }, [sessionToken, fetchCart]);
 

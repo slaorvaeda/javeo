@@ -89,14 +89,20 @@ export default function ProductDetailsClient({ id }) {
     }
   }, [product]);
 
-  // Fetch product from DB / API
+  // Fetch product and recommendations in parallel so recommendations never block initial render
   useEffect(() => {
+    let isMounted = true;
+
     const loadProductDetails = async () => {
       try {
         setLoading(true);
-        const body = await api.get(`/products/${productId}`);
-        const data = body?.data || (body?.id ? body : null);
+        const productPromise = api.get(`/products/${productId}`);
+        const listPromise = api.get('/products?storeId=javeo-store-uuid-3333-4444').catch(() => null);
 
+        const body = await productPromise;
+        if (!isMounted) return;
+
+        const data = body?.data || (body?.id ? body : null);
         if (data && data.id) {
           setProduct(data);
           setSelectedImage(data.imageUrl || "");
@@ -104,27 +110,27 @@ export default function ProductDetailsClient({ id }) {
           setProduct(null);
           setSelectedImage("");
         }
+        setLoading(false);
 
-        // Fetch dynamic product recommendations from DB/API
-        try {
-          const listBody = await api.get('/products?storeId=javeo-store-uuid-3333-4444');
-          const listData = listBody?.data || [];
-          if (Array.isArray(listData) && listData.length > 0) {
-            setRecommendedProducts(listData);
-          }
-        } catch (listErr) {
-          console.warn('Failed to fetch recommendations list from API:', listErr);
+        const listBody = await listPromise;
+        if (!isMounted) return;
+        const listData = listBody?.data || [];
+        if (Array.isArray(listData) && listData.length > 0) {
+          setRecommendedProducts(listData);
         }
       } catch (err) {
+        if (!isMounted) return;
         console.error('Failed to load product from API:', err);
         setProduct(null);
         setSelectedImage("");
-      } finally {
         setLoading(false);
       }
     };
 
     loadProductDetails();
+    return () => {
+      isMounted = false;
+    };
   }, [productId]);
 
   // Dynamic client-side document title sync for SPA query parameter route /products?id=...
