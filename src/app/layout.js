@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
       className={`h-full antialiased ${questrial.variable} ${plusJakartaSans.variable}`}
     >
       <head>
-        <link rel="preconnect" href="https://api.clickkarte.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://api.clickkarte.com" />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <AuthProvider>

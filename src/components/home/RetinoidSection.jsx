@@ -207,16 +207,21 @@ export default function RetinoidSection() {
 
 
 
-          {/* Tap navigation dot triggers (visible on mobile/tablet) */}
-          <div className="flex lg:hidden justify-center gap-2.5 mt-8">
+          {/* Tap navigation dot triggers (visible on mobile/tablet) with accessible touch targets */}
+          <div className="flex lg:hidden justify-center items-center gap-0.5 mt-6">
             {PRODUCTS_DATA.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2.5 w-2.5 rounded-full transition-all duration-300 cursor-pointer ${idx === activeIndex ? "bg-[#1a1a1a] w-6" : "bg-neutral-300 hover:bg-neutral-400"
-                  }`}
+                className="p-2 flex items-center justify-center cursor-pointer"
                 aria-label={`Show product ${idx + 1}`}
-              />
+              >
+                <span
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${idx === activeIndex ? "bg-[#1a1a1a] w-6" : "w-2.5 bg-neutral-300 hover:bg-neutral-400"
+                    }`}
+                />
+              </button>
             ))}
           </div>
 
