@@ -67,6 +67,7 @@ export default function CategorySection() {
             <Link
               key={cat.key}
               href={cat.link}
+              prefetch={false}
               onClick={(e) => handleCategoryClick(e, cat)}
               className="relative group overflow-hidden bg-[#f5f5f3] rounded-2xl sm:rounded-[2.25rem] p-1.5 sm:p-2 flex flex-col justify-between aspect-[1/1.1] transition-all duration-500 hover:shadow-md border border-transparent hover:border-border-brand/20 cursor-pointer"
               data-aos="fade-up"

@@ -10,6 +10,7 @@ export default function ProductSection() {
   const sliderRef = useRef(null);
   const [productsList, setProductsList] = useState([]);
   const [activeTab, setActiveTab] = useState("all");
+  const [visibleCount, setVisibleCount] = useState(6);
 
   useEffect(() => {
     api.get("/products?storeId=javeo-store-uuid-3333-4444")
@@ -87,13 +88,23 @@ export default function ProductSection() {
   };
 
   const scrollRight = () => {
+    setVisibleCount((prev) => Math.min(prev + 6, displayedProducts.length));
     if (sliderRef.current) {
       sliderRef.current.scrollBy({ left: 380, behavior: "smooth" });
     }
   };
 
+  const handleSliderScroll = () => {
+    const el = sliderRef.current;
+    if (!el || visibleCount >= displayedProducts.length) return;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 300) {
+      setVisibleCount((prev) => Math.min(prev + 6, displayedProducts.length));
+    }
+  };
+
   const handleTabChange = (key) => {
     setActiveTab(key);
+    setVisibleCount(6);
     if (typeof window !== "undefined") {
       const hash = key === "all" ? "#best-sellers" : `#${key}`;
       window.history.pushState(null, "", hash);
@@ -129,6 +140,7 @@ export default function ProductSection() {
           {/* Direct Link to Shop Page with category pre-filtered */}
           <Link
             href={currentMeta.shopUrl}
+            prefetch={false}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary-brand hover:text-foreground transition-colors group shrink-0"
           >
             <span>Explore All {currentMeta.label} in Shop</span>
@@ -185,10 +197,11 @@ export default function ProductSection() {
           {/* Product Slider Track */}
           <div
             ref={sliderRef}
+            onScroll={handleSliderScroll}
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-4 px-0.5"
           >
             {displayedProducts.length > 0 ? (
-              displayedProducts.map((product, idx) => (
+              displayedProducts.slice(0, visibleCount).map((product, idx) => (
                 <div
                   key={product.id}
                   className="w-full sm:w-[calc((100%-24px)/2)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)] xl:w-[calc((100%-96px)/5)] flex-shrink-0 snap-start"

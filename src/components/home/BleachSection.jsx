@@ -3,12 +3,11 @@
 import React, { useRef, useState, useEffect } from "react";
 import ProductCard from "../ui/ProductCard";
 import api from "@/utils/api";
-import { useCart } from "@/context/CartContext";
 
 export default function BleachSection() {
-  const { addToCart } = useCart();
   const sliderRef = useRef(null);
   const [bleachList, setBleachList] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(5);
 
   useEffect(() => {
     api.get("/products?storeId=javeo-store-uuid-3333-4444")
@@ -28,10 +27,6 @@ export default function BleachSection() {
       });
   }, []);
 
-  const handleAddToCart = (id) => {
-    addToCart(id, 1);
-  };
-
   const scrollLeft = () => {
     if (sliderRef.current) {
       sliderRef.current.scrollBy({ left: -380, behavior: "smooth" });
@@ -39,8 +34,17 @@ export default function BleachSection() {
   };
 
   const scrollRight = () => {
+    setVisibleCount((prev) => Math.min(prev + 5, bleachList.length));
     if (sliderRef.current) {
       sliderRef.current.scrollBy({ left: 380, behavior: "smooth" });
+    }
+  };
+
+  const handleSliderScroll = () => {
+    const el = sliderRef.current;
+    if (!el || visibleCount >= bleachList.length) return;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 300) {
+      setVisibleCount((prev) => Math.min(prev + 5, bleachList.length));
     }
   };
 
@@ -93,9 +97,10 @@ export default function BleachSection() {
           {/* Product Slider Track */}
           <div
             ref={sliderRef}
+            onScroll={handleSliderScroll}
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-4 px-0.5"
           >
-            {bleachList.map((product, idx) => (
+            {bleachList.slice(0, visibleCount).map((product, idx) => (
               <div
                 key={product.id}
                 className="w-full sm:w-[calc((100%-24px)/2)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)] flex-shrink-0 snap-start"
@@ -112,7 +117,6 @@ export default function BleachSection() {
                   marks={product.marks || []}
                   badge={product.badge || product.metadata?.badge || (product.marks?.length ? "" : "Bleach")}
                   description={product.description}
-                  onAddToCart={handleAddToCart}
                   quantity={product.quantity || product.metadata?.quantity}
                   unit={product.unit || product.metadata?.unit}
                   variants={product.variants || []}

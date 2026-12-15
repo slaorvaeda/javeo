@@ -122,6 +122,7 @@ export default function ProductCard({
   metadata = {},
 }) {
   const [liked, setLiked] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isEnquireOpen, setIsEnquireOpen] = useState(false);
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
   const [enquiryForm, setEnquiryForm] = useState({
@@ -247,11 +248,20 @@ export default function ProductCard({
   };
 
   return (
-    <div className="group relative flex flex-col bg-white rounded-[2.25rem] p-4 shadow-sm border border-border-brand/40 transition-all duration-300 hover:shadow-md h-full">
+    <div
+      className="group relative flex flex-col bg-white rounded-[2.25rem] p-4 shadow-sm border border-border-brand/40 transition-all duration-300 hover:shadow-md h-full"
+      onMouseEnter={() => {
+        if (hasSecondaryImage && !isHovered) setIsHovered(true);
+      }}
+      onFocus={() => {
+        if (hasSecondaryImage && !isHovered) setIsHovered(true);
+      }}
+    >
       
       {/* Image container wrapped in Link */}
       <Link 
-        href={`/products?id=${id}`} 
+        href={`/products?id=${id}`}
+        prefetch={false}
         className="relative aspect-square w-full overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-[#F3ECE0]/30 to-[#FAF8F5] cursor-pointer block"
       >
         {/* Primary Image */}
@@ -259,18 +269,21 @@ export default function ProductCard({
           src={imageUrl || "/logo.webp"}
           alt={name}
           fill
+          loading="lazy"
+          decoding="async"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           className={`object-contain object-center p-4 transition-all duration-700 ease-out group-hover:scale-105 ${
             hasSecondaryImage ? "group-hover:opacity-0" : ""
           }`}
         />
 
-        {/* Secondary Hover Image (only if distinct 2nd image exists) */}
-        {hasSecondaryImage && (
+        {/* Secondary Hover Image (mounted lazily on first hover/focus to save massive initial bandwidth) */}
+        {hasSecondaryImage && isHovered && (
           <Image
             src={hoverImg}
             alt={`${name} Texture`}
             fill
+            decoding="async"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
             className="object-cover object-center absolute inset-0 w-full h-full opacity-0 scale-95 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-100"
           />
@@ -284,7 +297,7 @@ export default function ProductCard({
                 key={mark.id || mark.name}
                 className="text-white text-[10px] font-bold tracking-wider px-3 py-1 rounded-full shadow-sm uppercase backdrop-blur-md"
                 style={{
-                  backgroundColor: mark.color || "#16a34a",
+                  backgroundColor: mark.color || "#15803d",
                 }}
               >
                 {mark.name}
@@ -292,7 +305,7 @@ export default function ProductCard({
             ))}
           </div>
         ) : badge ? (
-          <span className="absolute top-4 left-4 z-10 bg-[#16a34a] text-white text-[10px] font-semibold tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
+          <span className="absolute top-4 left-4 z-10 bg-[#15803d] text-white text-[10px] font-semibold tracking-wider px-3.5 py-1.5 rounded-full shadow-sm">
             {badge}
           </span>
         ) : null}
@@ -322,7 +335,7 @@ export default function ProductCard({
 
       {/* Details container */}
       <div className="flex flex-1 flex-col pt-4 px-1 pb-1">
-        <Link href={`/products?id=${id}`} className="hover:text-primary-brand transition-colors duration-300 cursor-pointer">
+        <Link href={`/products?id=${id}`} prefetch={false} className="hover:text-primary-brand transition-colors duration-300 cursor-pointer">
           <h3 className="text-[13px] sm:text-sm font-bold tracking-tight text-foreground mb-2 leading-snug line-clamp-2 min-h-[38px] sm:min-h-[40px]">
             {name}
           </h3>
@@ -532,6 +545,7 @@ export default function ProductCard({
             <div className="mt-4 pt-3 border-t border-neutral-100 text-center">
               <Link
                 href={`/products?id=${id}`}
+                prefetch={false}
                 onClick={() => setIsEnquireOpen(false)}
                 className="text-xs font-semibold text-primary-brand hover:underline inline-flex items-center gap-1 cursor-pointer"
               >

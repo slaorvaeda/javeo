@@ -40,16 +40,14 @@ export default function Footer() {
             </div>
             <div className="flex space-x-5 text-muted-brand">
               {/* Instagram */}
-              <Link href="#" className="hover:text-primary-brand transition-colors duration-300">
-                <span className="sr-only">Instagram</span>
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <Link href="#instagram" aria-label="Javeo on Instagram" className="hover:text-primary-brand transition-colors duration-300 p-1">
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path fillRule="evenodd" d="M12.315 2c2.43 0 2.784.01 3.71.054 9.38.42 9.4 6.57 9.4 9.946 0 3.376-.02 9.547-9.4 9.946-.925.04-1.28.054-3.71.054s-2.784-.01-3.71-.054c-9.38-.42-9.4-6.57-9.4-9.946 0-3.376.02-9.547 9.4-9.946.925-.04 1.28-.054 3.71-.054zm-.002 1.971c-2.394 0-2.68.01-3.624.052-7.385.337-7.4 5.253-7.4 7.977 0 2.725.018 7.64 7.4 7.977.943.042 1.23.051 3.624.051s2.68-.009 3.624-.051c7.384-.337 7.4-5.253 7.4-7.977 0-2.724-.018-7.64-7.4-7.977-.944-.042-1.23-.052-3.624-.052zm0 2.835a5.195 5.195 0 110 10.39 5.195 5.195 0 010-10.39zm0 8.357a3.162 3.162 0 100-6.324 3.162 3.162 0 000 6.324zm5.738-8.521a1.218 1.218 0 11-2.437 0 1.218 1.218 0 012.437 0z" clipRule="evenodd" />
                 </svg>
               </Link>
               {/* Pinterest */}
-              <Link href="#" className="hover:text-primary-brand transition-colors duration-300">
-                <span className="sr-only">Pinterest</span>
-                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <Link href="#pinterest" aria-label="Javeo on Pinterest" className="hover:text-primary-brand transition-colors duration-300 p-1">
+                <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path fillRule="evenodd" d="M12.002 2C6.479 2 2 6.48 2 12.002c0 4.237 2.633 7.853 6.357 9.347-.095-.791-.182-2.008.037-2.873.199-.785 1.272-5.397 1.272-5.397s-.325-.65-.325-1.61c0-1.507.875-2.633 1.962-2.633.926 0 1.374.694 1.374 1.528 0 .93-.593 2.321-.899 3.61-.256 1.08.544 1.96 1.609 1.96 1.932 0 3.418-2.038 3.418-4.98 0-2.603-1.87-4.42-4.54-4.42-3.094 0-4.912 2.321-4.912 4.72 0 .935.36 1.937.81 2.484.089.109.102.203.075.313-.082.342-.266 1.082-.302 1.233-.048.199-.16.241-.369.145-1.38-.642-2.242-2.656-2.242-4.275 0-3.483 2.533-6.683 7.297-6.683 3.832 0 6.808 2.73 6.808 6.377 0 3.805-2.399 6.868-5.727 6.868-1.118 0-2.17-.58-2.529-1.267l-.689 2.628c-.25 1.037-.925 2.336-1.379 3.076a10.002 10.002 0 1010.422-9.676z" clipRule="evenodd" />
                 </svg>
               </Link>

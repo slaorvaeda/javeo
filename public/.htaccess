@@ -72,8 +72,13 @@
   ExpiresDefault "access plus 1 day"
 </IfModule>
 
-# Explicit Cache-Control Headers
+# Explicit Cache-Control & Security Headers
 <IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+
   <FilesMatch "\.(html|htm)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>

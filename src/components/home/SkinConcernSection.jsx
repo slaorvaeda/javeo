@@ -57,6 +57,7 @@ export default function SkinConcernSection() {
           </div>
           <Link
             href="/shop"
+            prefetch={false}
             className="text-xs font-bold uppercase tracking-wider text-foreground hover:text-primary-brand flex items-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto"
           >
             <span>View All Formulas</span>
@@ -72,6 +73,7 @@ export default function SkinConcernSection() {
             <Link
               key={item.title}
               href={item.link}
+              prefetch={false}
               className="group relative flex flex-col justify-between bg-[#F5F5F3] rounded-[2.25rem] p-5 aspect-[1/1.25] overflow-hidden border border-border-brand/20 transition-all duration-500 hover:shadow-md hover:border-border-brand/60 cursor-pointer"
               data-aos="fade-up"
               data-aos-delay={idx * 100}

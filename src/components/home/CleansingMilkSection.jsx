@@ -4,12 +4,11 @@ import React, { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import ProductCard from "../ui/ProductCard";
 import api from "@/utils/api";
-import { useCart } from "@/context/CartContext";
 
 export default function CleansingMilkSection() {
-  const { addToCart } = useCart();
   const sliderRef = useRef(null);
   const [cleansingMilkList, setCleansingMilkList] = useState([]);
+  const [visibleCount, setVisibleCount] = useState(5);
 
   useEffect(() => {
     api.get("/products?storeId=javeo-store-uuid-3333-4444")
@@ -30,10 +29,6 @@ export default function CleansingMilkSection() {
       });
   }, []);
 
-  const handleAddToCart = (id) => {
-    addToCart(id, 1);
-  };
-
   const scrollLeft = () => {
     if (sliderRef.current) {
       sliderRef.current.scrollBy({ left: -380, behavior: "smooth" });
@@ -41,8 +36,17 @@ export default function CleansingMilkSection() {
   };
 
   const scrollRight = () => {
+    setVisibleCount((prev) => Math.min(prev + 5, cleansingMilkList.length));
     if (sliderRef.current) {
       sliderRef.current.scrollBy({ left: 380, behavior: "smooth" });
+    }
+  };
+
+  const handleSliderScroll = () => {
+    const el = sliderRef.current;
+    if (!el || visibleCount >= cleansingMilkList.length) return;
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 300) {
+      setVisibleCount((prev) => Math.min(prev + 5, cleansingMilkList.length));
     }
   };
 
@@ -72,6 +76,7 @@ export default function CleansingMilkSection() {
 
           <Link
             href="/shop?category=Cleansing%20Milk"
+            prefetch={false}
             className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground hover:text-primary-brand transition-colors whitespace-nowrap"
           >
             <span>View All</span>
@@ -117,9 +122,10 @@ export default function CleansingMilkSection() {
           {/* Product Slider Track */}
           <div
             ref={sliderRef}
+            onScroll={handleSliderScroll}
             className="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-4 px-0.5"
           >
-            {cleansingMilkList.map((product, idx) => (
+            {cleansingMilkList.slice(0, visibleCount).map((product, idx) => (
               <div
                 key={product.id}
                 className="w-full sm:w-[calc((100%-24px)/2)] md:w-[calc((100%-48px)/3)] lg:w-[calc((100%-72px)/4)] flex-shrink-0 snap-start"
@@ -136,7 +142,6 @@ export default function CleansingMilkSection() {
                   marks={product.marks || []}
                   badge={product.badge || product.metadata?.badge || (product.marks?.length ? "" : "Cleansing Milk")}
                   description={product.description}
-                  onAddToCart={handleAddToCart}
                   quantity={product.quantity || product.metadata?.quantity}
                   unit={product.unit || product.metadata?.unit}
                   variants={product.variants || []}

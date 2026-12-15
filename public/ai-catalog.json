@@ -1,0 +1,49 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/spec/v1/schema.json",
+  "spec_version": "1.0.0",
+  "name": "Javeo",
+  "description": "Dermatologist-tested skincare, haircare, and personal care formulations from Javeo.",
+  "url": "https://javeo.in",
+  "llms_txt": "https://javeo.in/llms.txt",
+  "sitemap": "https://javeo.in/sitemap.xml",
+  "catalog": {
+    "categories": [
+      {
+        "id": "body-care",
+        "name": "Body care",
+        "url": "https://javeo.in/shop?category=body-care"
+      },
+      {
+        "id": "face-care",
+        "name": "Face care",
+        "url": "https://javeo.in/shop?category=face-care"
+      },
+      {
+        "id": "hair-care",
+        "name": "Hair care",
+        "url": "https://javeo.in/shop?category=hair-care"
+      },
+      {
+        "id": "essentials",
+        "name": "Essentials",
+        "url": "https://javeo.in/shop?category=essentials"
+      }
+    ],
+    "endpoints": {
+      "products": "https://api.clickkarte.com/api/products?storeId=javeo-store-uuid-3333-4444",
+      "categories": "https://api.clickkarte.com/api/categories?storeId=javeo-store-uuid-3333-4444"
+    }
+  },
+  "resources": [
+    {
+      "name": "Shop All Products",
+      "type": "catalog",
+      "url": "https://javeo.in/shop"
+    },
+    {
+      "name": "Wishlist",
+      "type": "page",
+      "url": "https://javeo.in/wishlist"
+    }
+  ]
+}

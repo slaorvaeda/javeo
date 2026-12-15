@@ -157,6 +157,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center space-x-8 text-[13px] font-medium tracking-wider relative">
             <Link 
               href="/shop" 
+              prefetch={false}
               className="text-foreground hover:text-[#b38f5f] transition-colors duration-300"
             >
               Shop
@@ -181,6 +182,7 @@ export default function Navbar() {
 
             <Link 
               href="/#best-sellers" 
+              prefetch={false}
               className="text-foreground hover:text-[#b38f5f] transition-colors duration-300"
             >
               Best Sellers
@@ -230,6 +232,7 @@ export default function Navbar() {
             {/* Account Icon */}
             <Link
               href="/account"
+              prefetch={false}
               className="hidden sm:flex items-center gap-1.5 text-foreground hover:text-[#b38f5f] transition-colors duration-300 relative"
               aria-label="Account"
               title={customer ? `Signed in as ${customer.name}` : "My Account"}
@@ -243,7 +246,7 @@ export default function Navbar() {
             </Link>
 
             {/* Wishlist Heart Icon */}
-            <Link href="/wishlist" className="hidden sm:block relative text-foreground hover:text-[#b38f5f] transition-colors duration-300" aria-label="Wishlist">
+            <Link href="/wishlist" prefetch={false} className="hidden sm:block relative text-foreground hover:text-[#b38f5f] transition-colors duration-300" aria-label="Wishlist">
               <svg className="h-[22px] w-[22px] stroke-[1.25]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
               </svg>
@@ -282,6 +285,7 @@ export default function Navbar() {
         <div className="space-y-1 px-4 pt-2 pb-4 bg-white text-[13px] font-medium tracking-wider">
           <Link
             href="/shop"
+            prefetch={false}
             onClick={() => setIsOpen(false)}
             className="block rounded-md px-3 py-2 text-foreground hover:bg-neutral-50"
           >
@@ -337,6 +341,7 @@ export default function Navbar() {
           </div>
           <Link
             href="/#best-sellers"
+            prefetch={false}
             onClick={() => setIsOpen(false)}
             className="block rounded-md px-3 py-2 text-foreground hover:bg-neutral-50"
           >
@@ -344,6 +349,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/wishlist"
+            prefetch={false}
             onClick={() => setIsOpen(false)}
             className="block rounded-md px-3 py-2 text-foreground hover:bg-neutral-50 flex items-center justify-between"
           >
@@ -356,6 +362,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/account"
+            prefetch={false}
             onClick={() => setIsOpen(false)}
             className="block rounded-md px-3 py-2 text-foreground hover:bg-neutral-50 flex items-center justify-between"
           >
@@ -390,6 +397,7 @@ export default function Navbar() {
                    <Link 
                      key={cat.name}
                      href={`/shop?category=${encodeURIComponent(cat.query)}`}
+                     prefetch={false}
                      onClick={() => setDropdownOpen(false)}
                      className="group flex items-center gap-3.5 cursor-pointer"
                    >
@@ -422,6 +430,7 @@ export default function Navbar() {
                      <li key={link.label}>
                        <Link 
                          href={link.href}
+                         prefetch={false}
                          onClick={() => setDropdownOpen(false)}
                          className="text-xs text-[#6e6e6a] hover:text-[#b38f5f] transition-colors duration-200 block font-medium"
                        >
