@@ -6,24 +6,24 @@ import Link from "next/link";
 
 const FACIAL_KITS = [
   {
-    title: "Radiant Gold Luxury Facial Kit",
+    title: "Javeo Radiant Gold Facial Kit - 75 Gm",
     imageUrl: "/facial-kit-gold.webp",
-    href: "/products?id=137",
+    href: "/products?id=156",
   },
   {
-    title: "Diamond Luxury Facial Kit",
+    title: "Javeo Diamond Facial Kit - 75 Gm",
     imageUrl: "/facial-kit-diamond.webp",
-    href: "/products?id=145",
+    href: "/products?id=157",
   },
   {
-    title: "White Lilly Facial Kit",
+    title: "Javeo White Lilly Facial Kit - 75 Gm",
     imageUrl: "/facial-kit-white-lily.webp",
-    href: "/shop?category=facial%20kit",
+    href: "/products?id=159",
   },
   {
-    title: "Korean Glass Rice Water Facial Kit",
+    title: "Javeo Korean Glass Rice Water Facial Kit - 75 Gm",
     imageUrl: "/facial-kit-korean-glass.webp",
-    href: "/products?id=138",
+    href: "/products?id=158",
   },
 ];
 
