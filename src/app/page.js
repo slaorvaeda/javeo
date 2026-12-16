@@ -2,6 +2,7 @@ import React from "react";
 import Hero from "@/components/home/Hero";
 import CategorySection from "@/components/home/CategorySection";
 import ProductSection from "@/components/home/ProductSection";
+import FacialKitShowcaseSection from "@/components/home/FacialKitShowcaseSection";
 import BleachSection from "@/components/home/BleachSection";
 import CleansingMilkSection from "@/components/home/CleansingMilkSection";
 import RetinoidSection from "@/components/home/RetinoidSection";
@@ -22,7 +23,10 @@ export default function Home() {
 
       {/* 3. Best Sellers Carousel (Existing) */}
       <ProductSection />
-      
+
+      {/* 3.5. Luxury Facial Kits 4-Card Showcase */}
+      <FacialKitShowcaseSection />
+
       {/* 4. High-Definition Shinier Bleach Collection */}
       <BleachSection />
 
