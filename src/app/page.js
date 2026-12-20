@@ -5,7 +5,7 @@ import ProductSection from "@/components/home/ProductSection";
 import FacialKitShowcaseSection from "@/components/home/FacialKitShowcaseSection";
 import BleachSection from "@/components/home/BleachSection";
 import CleansingMilkSection from "@/components/home/CleansingMilkSection";
-import RetinoidSection from "@/components/home/RetinoidSection";
+import CollectionArcSection from "@/components/home/CollectionArcSection";
 import ClinicalResultsSection from "@/components/home/ClinicalResultsSection";
 import CleanPromise from "@/components/home/CleanPromise";
 import CustomerReviewsSection from "@/components/home/CustomerReviewsSection";
@@ -33,8 +33,8 @@ export default function Home() {
       {/* 5. Gentle Nourishing Cleansing Milk Collection */}
       <CleansingMilkSection />
 
-      {/* 6. Interactive Retinoid & Ingredients Bottle Spotlight (Existing) */}
-      <RetinoidSection />
+      {/* 6. Curved Arc Collection Spotlight */}
+      <CollectionArcSection />
 
 
       {/* 8. [NEW] Clinical Proof & Independent Consumer Trial Stats */}
