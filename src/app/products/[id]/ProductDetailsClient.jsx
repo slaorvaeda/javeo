@@ -245,14 +245,14 @@ export default function ProductDetailsClient({ id }) {
 
           {/* Left Column (Product Image Frame + Thumbnails Grid) */}
           <div className="lg:col-span-6 w-full flex flex-col" data-aos="fade-right">
-            <div className="relative aspect-[4/3.8] w-full overflow-hidden bg-white shadow-sm flex items-center justify-center">
+            <div className="relative aspect-[4/3.8] w-full overflow-hidden bg-white flex items-center justify-center">
               <Image
-                src={selectedImage || "/serum.webp"}
+                src={selectedImage}
                 alt={product.name}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain object-center p-6 sm:p-8 transition-transform duration-500 ease-in-out hover:scale-[1.03] rounded-3xl cursor-pointer drop-shadow-sm"
+                className="object-contain object-center p-6 sm:p-8 transition-transform duration-500 ease-in-out hover:scale-[1.03] cursor-pointer "
               />
 
               {/* Product Badge & Discount Tag */}
